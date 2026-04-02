@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+ * Sourced By - HACKER JADOON 
+ * Telegram Channel - https://t.me/abdullah_king_0094
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Eid Wish - Developed by Hacker Jadoon</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;800&family=Cinzel:wght@700&display=swap');
+
+        /* --- Variables --- */
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #ff007a;
+            --gold: #ffdf00;
+            --bg: #050508;
+            --text: #ffffff;
+            --font-bengali: 'Baloo Da 2', sans-serif;
+            --font-english: 'Cinzel', serif;
+        }
+
+        /* --- Anti-Copy Security --- */
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-english);
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px; 
+            cursor: pointer; 
+        }
+
+        /* --- Music Indicator --- */
+        #tapHint {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            animation: pulseHint 2s infinite;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* --- Canvas (Animation) --- */
+        #bgCanvas, #fireworksCanvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+        #bgCanvas { z-index: 0; }
+        #fireworksCanvas { z-index: 1; pointer-events: none; }
+
+        /* --- Main Container (Hidden Glass Effect) --- */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 550px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05);
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+            text-align: center;
+        }
+
+        /* --- Name Input Section --- */
+        .input-group { position: relative; margin: 30px 0; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-family: var(--font-english);
+            text-align: center;
+            outline: none;
+            transition: 0.4s;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.5), inset 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn {
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: var(--font-english);
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-magic {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: #000;
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-magic:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 35px rgba(0, 242, 254, 0.7); }
+
+        /* --- Wish Card --- */
+        #wishCard { display: none; transform-style: preserve-3d; }
+
+        .eid-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px var(--primary), 0 0 50px var(--secondary);
+            animation: float 3s ease-in-out infinite, glowPulse 2s infinite alternate;
+            transform: translateZ(60px); 
+        }
+
+        .eid-subtitle {
+            font-family: var(--font-english);
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.5);
+        }
+
+        .wish-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .sender-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffdf00, #fff, #ffdf00);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 30px;
+            transform: translateZ(40px);
+        }
+
+        /* --- Surprise Button --- */
+        .btn-surprise {
+            background: linear-gradient(45deg, #ff007a, #ff7a00);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(255, 0, 122, 0.5);
+            border: 2px solid rgba(255,255,255,0.2);
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            animation: jello 2s infinite;
+            margin-top: 10px;
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 0, 122, 0.8), 0 0 20px #fff;
+            animation: none;
+        }
+
+        /* --- Developer Credit --- */
+        .dev-credit {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-family: var(--font-english);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .dev-credit span {
+            color: var(--gold);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.4);
+            letter-spacing: 3px;
+        }
+
+        /* --- Animation --- */
+        @keyframes pulseHint { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) translateZ(60px); } 50% { transform: translateY(-15px) translateZ(60px); } }
+        @keyframes glowPulse { from { text-shadow: 0 0 10px #fff, 0 0 20px var(--primary), 0 0 30px var(--primary); } to { text-shadow: 0 0 20px #fff, 0 0 40px var(--primary), 0 0 60px var(--secondary); } }
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes jello { 0%, 100% { transform: scale3d(1, 1, 1); } 30% { transform: scale3d(1.15, 0.85, 1); } 40% { transform: scale3d(0.85, 1.15, 1); } 50% { transform: scale3d(1.05, 0.95, 1); } 65% { transform: scale3d(0.95, 1.05, 1); } 75% { transform: scale3d(1.05, 0.95, 1); } }
+
+        @media (max-width: 600px) {
+            .eid-title { font-size: 3rem; }
+            .eid-subtitle { font-size: 1.1rem; }
+            .main-container { padding: 30px 20px; width: 95%; }
+            .btn { font-size: 1.1rem; padding: 12px 30px; }
+            .dev-credit { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/y9auh7.mp4" loop preload="auto"></audio>
+
+    <div id="tapHint">Click on the screen to hear music 🎵</div>
+
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="main-container" id="mainContainer">
+        
+        <div id="nameInputSection">
+            <h2 style="font-size: 2rem; color: #fff; margin-bottom: 5px;">Welcome</h2>
+            <p style="color: #bbb; font-size: 1.1rem;">Enter your name to open the wish card</p>
+            <div class="input-group">
+                <input type="text" id="userNameInput" placeholder="Your name..." autocomplete="off">
+            </div>
+            <button class="btn btn-magic" onclick="generateWish()">See Magic ✨</button>
+        </div>
+
+        <div id="wishCard">
+            <h1 class="eid-title">Eid Mubarak</h1>
+            <span class="eid-subtitle">EID MUBARAK</span>
+            
+            <p class="wish-text">
+                On this blessed occasion of Eid, may your and your family's life be filled with endless happiness, peace, and love.
+            </p>
+
+            <p style="color: #aaa; font-size: 1rem; margin-bottom: 5px;">Best Wishes</p>
+            <div class="sender-name" id="displayName"></div>
+
+            <button class="btn btn-surprise" onclick="triggerMegaSurprise()">Surprise! 🎁</button>
+        </div>
+    </div>
+
+    <div class="dev-credit">
+        DEVELOPED BY <span>HACKER JADOON</span>
+    </div>
+
+    <script>
+        // --- Anti-Theft Security Layer ---
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) return false; // F12 Block
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false; // Ctrl+Shift+I Block
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false; // Ctrl+Shift+J Block
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false; // Ctrl+U Block
+            if(e.ctrlKey && e.keyCode == 'S'.charCodeAt(0)) return false; // Ctrl+S Block
+            if(e.ctrlKey && e.keyCode == 'C'.charCodeAt(0)) return false; // Ctrl+C Block
+        };
+
+        // --- Audio Playback ---
+        let musicPlayed = false;
+        document.body.addEventListener('click', () => {
+            if (!musicPlayed) {
+                let music = document.getElementById('bgMusic');
+                music.play().catch(err => console.log("Audio play blocked."));
+                musicPlayed = true;
+                document.getElementById('tapHint').style.opacity = '0'; 
+                document.body.style.cursor = 'default';
+            }
+        });
+
+        // --- Background Space/Stars ---
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let stars = [];
+
+        function initBg() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            stars = [];
+            for(let i=0; i<200; i++) {
+                stars.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    radius: Math.random() * 1.5,
+                    vx: Math.floor(Math.random() * 50) - 25,
+                    vy: Math.floor(Math.random() * 50) - 25
+                });
+            }
+        }
+
+        function drawBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            bgCtx.globalCompositeOperation = "lighter";
+            for(let i=0, x=stars.length; i<x; i++) {
+                let s = stars[i];
+                bgCtx.fillStyle = "#fff";
+                bgCtx.beginPath();
+                bgCtx.arc(s.x, s.y, s.radius, 0, 2 * Math.PI);
+                bgCtx.fill();
+                s.x += s.vx / 100;
+                s.y += s.vy / 100;
+                if(s.x < 0 || s.x > bgCanvas.width) s.vx = -s.vx;
+                if(s.y < 0 || s.y > bgCanvas.height) s.vy = -s.vy;
+            }
+            requestAnimationFrame(drawBg);
+        }
+
+        // --- Fireworks System ---
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let particles = [];
+        let fireworkTimer = 0;
+        let isMegaSurprise = false; 
+
+        function initFw() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, hue, isMega) {
+                this.x = x; this.y = y;
+                this.hue = hue;
+                this.isMega = isMega;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * (isMega ? 25 : 10), 
+                    y: (Math.random() - 0.5) * (isMega ? 25 : 10)
+                };
+                this.friction = 0.95;
+                this.gravity = 0.2;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+            }
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = this.alpha;
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, this.isMega ? 3 : 2, 0, Math.PI * 2);
+                fwCtx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                fwCtx.shadowBlur = 10;
+                fwCtx.shadowColor = `hsl(${this.hue}, 100%, 60%)`;
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function createExplosion(x, y, isMega = false) {
+            let hue = Math.random() * 360;
+            let count = isMega ? 200 : 50; 
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, hue + (Math.random()*40-20), isMega));
+            }
+        }
+
+        function drawFw() {
+            fwCtx.fillStyle = 'rgba(0, 0, 0, 0.15)'; 
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            if (document.getElementById('wishCard').style.display === 'block' && !isMegaSurprise) {
+                fireworkTimer++;
+                if (fireworkTimer % 40 === 0) {
+                    createExplosion(Math.random() * fwCanvas.width, Math.random() * (fwCanvas.height/2));
+                }
+            }
+
+            if (isMegaSurprise) {
+                if(Math.random() < 0.2) { 
+                    createExplosion(Math.random() * fwCanvas.width, Math.random() * fwCanvas.height, true);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(drawFw);
+        }
+
+        // --- 3D Hover Effect ---
+        const container = document.getElementById('mainContainer');
+        window.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            container.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        window.addEventListener('mouseout', () => {
+            container.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // --- Name Submit Function ---
+        function generateWish() {
+            const name = document.getElementById('userNameInput').value.trim();
+            if(!name) { alert("Please enter your name!"); return; }
+            
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('nameInputSection').style.display = 'none';
+            document.getElementById('wishCard').style.display = 'block';
+        }
+
+        // --- Mega Surprise Function ---
+        function triggerMegaSurprise() {
+            isMegaSurprise = true;
+            container.style.transform = "scale(0.8)";
+            container.style.background = "rgba(0,0,0,0.5)"; 
+            
+            setTimeout(() => {
+                isMegaSurprise = false;
+                container.style.transform = "scale(1)";
+                container.style.background = "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)";
+            }, 6000);
+        }
+
+        window.onresize = () => { initBg(); initFw(); };
+        initBg(); initFw();
+        drawBg(); drawFw();
+
+    </script>
+</body>
+</html>
